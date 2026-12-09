@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://cn3aasn8n8aow"]
+
+[ext_resource type="StyleBox" uid="uid://yrfrv0n3t6vo" path="res://CameraBtns.tres" id="1_hicm5"]
+[ext_resource type="Script" uid="uid://bp3r8egcx8qvy" path="res://monitor.gd" id="1_kwuf3"]
+[ext_resource type="StyleBox" uid="uid://wkkh1opnq41e" path="res://CameraBtnsFocus.tres" id="2_kwuf3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hicm5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.91764706, 0.101960786, 0.101960786, 0.6)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 5
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hicm5"]
+
+[node name="SecurityUI" type="CanvasLayer" unique_id=966267182]
+script = ExtResource("1_kwuf3")
+
+[node name="Control" type="Control" parent="." unique_id=1933547686]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 647.0
+
+[node name="Header" type="HBoxContainer" parent="Control" unique_id=1248819096]
+layout_mode = 0
+offset_left = 46.0
+offset_right = 1118.0
+offset_bottom = 59.0
+
+[node name="RecordingIndicator" type="HBoxContainer" parent="Control/Header" unique_id=1420921516]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Reddot" type="Panel" parent="Control/Header/RecordingIndicator" unique_id=1517249034]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_hicm5")
+
+[node name="RecLabel" type="Label" parent="Control/Header/RecordingIndicator" unique_id=1307609969]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "REC"
+
+[node name="CamLabel" type="Label" parent="Control/Header" unique_id=2017475506]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 30
+text = "CAM 01"
+
+[node name="Monitor" type="Panel" parent="Control" unique_id=942467448]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 645.0
+
+[node name="CameraFeed" type="TextureRect" parent="Control/Monitor" unique_id=1323036409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_hicm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CamBtns" type="GridContainer" parent="Control/Monitor" unique_id=1674390159]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 66.0
+offset_right = 232.0
+offset_bottom = 231.0
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Button1" type="Button" parent="Control/Monitor/CamBtns" unique_id=846838791]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 01"
+
+[node name="Button2" type="Button" parent="Control/Monitor/CamBtns" unique_id=1521821041]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 02"
+
+[node name="Button3" type="Button" parent="Control/Monitor/CamBtns" unique_id=813257645]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 03"
+
+[node name="Button4" type="Button" parent="Control/Monitor/CamBtns" unique_id=1578298455]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 04"
+
+[node name="Button5" type="Button" parent="Control/Monitor/CamBtns" unique_id=1456644123]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 05"
+
+[node name="Button6" type="Button" parent="Control/Monitor/CamBtns" unique_id=1067335161]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 06"
+
+[node name="Button7" type="Button" parent="Control/Monitor/CamBtns" unique_id=864855514]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 07"
+
+[node name="Button8" type="Button" parent="Control/Monitor/CamBtns" unique_id=361248281]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 08"
+
+[node name="Button9" type="Button" parent="Control/Monitor/CamBtns" unique_id=447951172]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 09"
+
+[node name="Button10" type="Button" parent="Control/Monitor/CamBtns" unique_id=710255808]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 10"
+
+[node name="Button11" type="Button" parent="Control/Monitor/CamBtns" unique_id=539556300]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 11"
+
+[node name="Button12" type="Button" parent="Control/Monitor/CamBtns" unique_id=1135066313]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 12"
+
+[node name="Button13" type="Button" parent="Control/Monitor/CamBtns" unique_id=1885903259]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 13"
+
+[node name="Button14" type="Button" parent="Control/Monitor/CamBtns" unique_id=181039495]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 14"
+
+[node name="Button15" type="Button" parent="Control/Monitor/CamBtns" unique_id=884769334]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("1_hicm5")
+theme_override_styles/pressed = ExtResource("2_kwuf3")
+theme_override_styles/hover = ExtResource("2_kwuf3")
+theme_override_styles/focus = ExtResource("2_kwuf3")
+text = "CAM 15"

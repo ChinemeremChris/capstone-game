@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cn3klsbhp8hfl"]
+
+[ext_resource type="Texture2D" uid="uid://djq47t3wf53o7" path="res://Assets/Pack3/16px/tilesStuff.png" id="1_othc5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfs72"]
+atlas = ExtResource("1_othc5")
+region = Rect2(157, 114, 87, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmw44"]
+atlas = ExtResource("1_othc5")
+region = Rect2(157, 67, 87, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gub4c"]
+atlas = ExtResource("1_othc5")
+region = Rect2(157, 67, 87, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gahui"]
+atlas = ExtResource("1_othc5")
+region = Rect2(157, 114, 87, 47)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_06db0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfs72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmw44")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gub4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gahui")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="HorizontalDoor" type="Node2D" unique_id=821327531]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1141603264]
+sprite_frames = SubResource("SpriteFrames_06db0")
+animation = &"close"
+frame = 1
+frame_progress = 1.0

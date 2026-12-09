@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cskih21jt4upe"]
+
+[ext_resource type="PackedScene" uid="uid://cbgf1vkslyxov" path="res://Level.tscn" id="1_1oj5k"]
+[ext_resource type="Script" uid="uid://dbywsbu5lvbo7" path="res://main_game.gd" id="1_ykeeq"]
+[ext_resource type="PackedScene" uid="uid://cn3aasn8n8aow" path="res://Monitor.tscn" id="2_yx7mw"]
+
+[node name="MainGame" type="Node2D" unique_id=506770533]
+script = ExtResource("1_ykeeq")
+
+[node name="CameraViewport" type="SubViewport" parent="." unique_id=1778694594]
+disable_3d = true
+size = Vector2i(1000, 1000)
+render_target_update_mode = 4
+
+[node name="Environment" parent="CameraViewport" unique_id=1695470373 instance=ExtResource("1_1oj5k")]
+
+[node name="SecurityUI" parent="." unique_id=966267182 instance=ExtResource("2_yx7mw")]
