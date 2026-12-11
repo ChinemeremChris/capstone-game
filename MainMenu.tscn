@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://wteihxlrdor4"]
+
+[ext_resource type="Script" uid="uid://binwf4bcmgdiu" path="res://main_menu.gd" id="1_eiy7p"]
+[ext_resource type="FontFile" uid="uid://874208xv4e26" path="res://Assets/fonts/Westral.otf" id="1_i26rj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06db0"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsd6i"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.29411766, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7a2f"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpl7a"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="MainMenu" type="PanelContainer" unique_id=137476172]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_06db0")
+script = ExtResource("1_eiy7p")
+
+[node name="Title" type="Label" parent="." unique_id=333276599]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_i26rj")
+theme_override_font_sizes/font_size = 80
+text = "NIGHT SHIFT"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=815365756]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=441896728]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_i26rj")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_jsd6i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h7a2f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qpl7a")
+text = "PLAY"
+
+[node name="Tutorial" type="Button" parent="VBoxContainer" unique_id=504549592]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_i26rj")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_jsd6i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h7a2f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qpl7a")
+text = "TUTORIAL"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1906307443]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_i26rj")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_jsd6i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h7a2f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qpl7a")
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
