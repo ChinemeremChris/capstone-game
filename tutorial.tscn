@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ch40unxuh5f6l"]
+
+[ext_resource type="Script" uid="uid://dp1l85vhdykop" path="res://tutorial.gd" id="1_5mrt3"]
+[ext_resource type="FontFile" uid="uid://874208xv4e26" path="res://Assets/fonts/Westral.otf" id="1_yb1ct"]
+[ext_resource type="FontFile" uid="uid://bbt6au2lj37bj" path="res://Assets/fonts/Future TimeSplitters.otf" id="2_ehuit"]
+[ext_resource type="FontFile" uid="uid://05urw78xhqho" path="res://Assets/fonts/Pixelated Elegance.ttf" id="4_rwowx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06db0"]
+content_margin_left = 20.0
+content_margin_right = 20.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu44a"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Tutorial" type="PanelContainer" unique_id=1461918752]
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_5mrt3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1967476337]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1403772009]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_yb1ct")
+theme_override_font_sizes/font_size = 80
+text = "TUTORIAL"
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1751953560]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "You are a security guard stationed to guard a top secret facility housing zombies and flesh monsters"
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1116792629]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "You cannot move from your station"
+
+[node name="Label5" type="Label" parent="VBoxContainer" unique_id=1366012847]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "Your objective is completing your 12 hour shift without allowing any enemy to escape"
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=637587010]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "Your only means of perception is viewing the rooms and passageways through the cameras"
+
+[node name="Label4" type="Label" parent="VBoxContainer" unique_id=78837166]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "You can act on the environment by opening and closing doors"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=742547471]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CallOut" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=702262401]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_rwowx")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu44a")
+text = "CALL OUT"
+
+[node name="StartShift" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=783785573]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_rwowx")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_hu44a")
+text = "START SHIFT"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CallOut" to="." method="_on_call_out_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartShift" to="." method="_on_start_shift_pressed"]
