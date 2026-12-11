@@ -1,0 +1,14 @@
+LICENSE - Zombie Horde - 8 Directional Top-Down Zombies
+by Ni Cute Studio
+
+YOU CAN
+  + Use these assets in unlimited personal and commercial projects (games, apps, videos, prototypes).
+  + Edit, recolor, resize, re-time and combine them with your own work.
+  + Credit is appreciated but not required.
+
+YOU CANNOT
+  - Resell, redistribute or share the asset files themselves (as they are or modified)
+    in another asset pack, template or stock site.
+  - Use them to train AI models or in NFT / crypto projects.
+
+Made by Ni Cute Studio with AI-assisted tools (Claude) and our own procedural 3D-rig vector tool.

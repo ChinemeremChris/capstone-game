@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c7qhipqmbapri"]
 
+[ext_resource type="Script" uid="uid://bwwlhoafcxxcc" path="res://vertical_door.gd" id="1_7m45b"]
 [ext_resource type="Texture2D" uid="uid://djq47t3wf53o7" path="res://Assets/Pack3/16px/tilesStuff.png" id="1_racce"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7m45b"]
@@ -43,10 +44,21 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06db0"]
+size = Vector2(9, 88)
+
 [node name="VerticalDoor" type="Node2D" unique_id=1993916851]
+script = ExtResource("1_7m45b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1693251934]
 sprite_frames = SubResource("SpriteFrames_06db0")
 animation = &"open"
 frame = 1
 frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1348759305]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=107906688]
+position = Vector2(-4.5, -4)
+shape = SubResource("RectangleShape2D_06db0")
+disabled = true

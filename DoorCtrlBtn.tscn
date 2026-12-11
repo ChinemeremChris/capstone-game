@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b83p6tixkgstn"]
+
+[ext_resource type="FontFile" uid="uid://05urw78xhqho" path="res://Assets/fonts/Pixelated Elegance.ttf" id="1_je2bi"]
+[ext_resource type="Script" uid="uid://c3uly7oig23jy" path="res://door_ctrl_btn.gd" id="1_r4ga4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sy42"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cqrf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09019608, 0.78039217, 0.08627451, 0.6)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_je2bi"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.8980392, 0, 0.23137255, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="DoorControl" type="PanelContainer" unique_id=1209352070]
+offset_right = 149.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8sy42")
+script = ExtResource("1_r4ga4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1565518639]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="DoorNumber" type="Label" parent="VBoxContainer" unique_id=1749945932]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_je2bi")
+theme_override_font_sizes/font_size = 20
+text = "Door #"
+
+[node name="FacilityName" type="Label" parent="VBoxContainer" unique_id=1272527907]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_je2bi")
+theme_override_font_sizes/font_size = 15
+text = "Facility Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=498478023]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="StatusDot" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=496580674]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_4cqrf")
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1814218779]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_je2bi")
+theme_override_font_sizes/font_size = 10
+text = "OPEN"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1246228972]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_je2bi")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_je2bi")
+text = "CLOSE"

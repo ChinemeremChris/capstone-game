@@ -2,7 +2,10 @@
 
 [ext_resource type="StyleBox" uid="uid://yrfrv0n3t6vo" path="res://CameraBtns.tres" id="1_hicm5"]
 [ext_resource type="Script" uid="uid://bp3r8egcx8qvy" path="res://monitor.gd" id="1_kwuf3"]
+[ext_resource type="FontFile" uid="uid://bbt6au2lj37bj" path="res://Assets/fonts/Future TimeSplitters.otf" id="2_0bdi6"]
 [ext_resource type="StyleBox" uid="uid://wkkh1opnq41e" path="res://CameraBtnsFocus.tres" id="2_kwuf3"]
+[ext_resource type="FontFile" uid="uid://05urw78xhqho" path="res://Assets/fonts/Pixelated Elegance.ttf" id="3_radqv"]
+[ext_resource type="PackedScene" uid="uid://b83p6tixkgstn" path="res://DoorCtrlBtn.tscn" id="4_yq06v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hicm5"]
 content_margin_left = 0.0
@@ -30,8 +33,9 @@ offset_bottom = 647.0
 [node name="Header" type="HBoxContainer" parent="Control" unique_id=1248819096]
 layout_mode = 0
 offset_left = 46.0
-offset_right = 1118.0
-offset_bottom = 59.0
+offset_right = 1140.0
+offset_bottom = 49.0
+theme_override_constants/separation = 400
 
 [node name="RecordingIndicator" type="HBoxContainer" parent="Control/Header" unique_id=1420921516]
 layout_mode = 2
@@ -46,12 +50,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_hicm5")
 
 [node name="RecLabel" type="Label" parent="Control/Header/RecordingIndicator" unique_id=1307609969]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0bdi6")
 theme_override_font_sizes/font_size = 30
 text = "REC"
+
+[node name="TimeLabel" type="Label" parent="Control/Header" unique_id=1144417486]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.07450981, 0.13333334, 1)
+theme_override_fonts/font = ExtResource("2_0bdi6")
+theme_override_font_sizes/font_size = 40
+text = "TIME"
 
 [node name="CamLabel" type="Label" parent="Control/Header" unique_id=2017475506]
 layout_mode = 2
 size_flags_horizontal = 10
+theme_override_fonts/font = ExtResource("2_0bdi6")
 theme_override_font_sizes/font_size = 30
 text = "CAM 01"
 
@@ -65,6 +78,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 47.0
+offset_right = -489.0
+offset_bottom = -304.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_hicm5")
@@ -74,15 +90,17 @@ stretch_mode = 5
 [node name="CamBtns" type="GridContainer" parent="Control/Monitor" unique_id=1674390159]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 66.0
-offset_right = 232.0
-offset_bottom = 231.0
-theme_override_constants/h_separation = 14
-theme_override_constants/v_separation = 10
-columns = 3
+offset_top = 541.0
+offset_right = 629.0
+offset_bottom = 641.0
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 15
+columns = 5
 
 [node name="Button1" type="Button" parent="Control/Monitor/CamBtns" unique_id=846838791]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -91,6 +109,8 @@ text = "CAM 01"
 
 [node name="Button2" type="Button" parent="Control/Monitor/CamBtns" unique_id=1521821041]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -99,6 +119,8 @@ text = "CAM 02"
 
 [node name="Button3" type="Button" parent="Control/Monitor/CamBtns" unique_id=813257645]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -107,6 +129,8 @@ text = "CAM 03"
 
 [node name="Button4" type="Button" parent="Control/Monitor/CamBtns" unique_id=1578298455]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -115,6 +139,8 @@ text = "CAM 04"
 
 [node name="Button5" type="Button" parent="Control/Monitor/CamBtns" unique_id=1456644123]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -123,6 +149,8 @@ text = "CAM 05"
 
 [node name="Button6" type="Button" parent="Control/Monitor/CamBtns" unique_id=1067335161]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -131,6 +159,8 @@ text = "CAM 06"
 
 [node name="Button7" type="Button" parent="Control/Monitor/CamBtns" unique_id=864855514]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -139,6 +169,8 @@ text = "CAM 07"
 
 [node name="Button8" type="Button" parent="Control/Monitor/CamBtns" unique_id=361248281]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -147,6 +179,8 @@ text = "CAM 08"
 
 [node name="Button9" type="Button" parent="Control/Monitor/CamBtns" unique_id=447951172]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -155,6 +189,8 @@ text = "CAM 09"
 
 [node name="Button10" type="Button" parent="Control/Monitor/CamBtns" unique_id=710255808]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -163,6 +199,8 @@ text = "CAM 10"
 
 [node name="Button11" type="Button" parent="Control/Monitor/CamBtns" unique_id=539556300]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -171,6 +209,8 @@ text = "CAM 11"
 
 [node name="Button12" type="Button" parent="Control/Monitor/CamBtns" unique_id=1135066313]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -179,6 +219,8 @@ text = "CAM 12"
 
 [node name="Button13" type="Button" parent="Control/Monitor/CamBtns" unique_id=1885903259]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -187,6 +229,8 @@ text = "CAM 13"
 
 [node name="Button14" type="Button" parent="Control/Monitor/CamBtns" unique_id=181039495]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
@@ -195,8 +239,88 @@ text = "CAM 14"
 
 [node name="Button15" type="Button" parent="Control/Monitor/CamBtns" unique_id=884769334]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = ExtResource("1_hicm5")
 theme_override_styles/pressed = ExtResource("2_kwuf3")
 theme_override_styles/hover = ExtResource("2_kwuf3")
 theme_override_styles/focus = ExtResource("2_kwuf3")
 text = "CAM 15"
+
+[node name="DoorHeader" type="Label" parent="Control/Monitor" unique_id=744162143]
+layout_mode = 0
+offset_left = 667.0
+offset_top = 40.0
+offset_right = 842.0
+offset_bottom = 71.0
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 22
+text = "DOOR CONTROL"
+
+[node name="DoorBtns" type="GridContainer" parent="Control/Monitor" unique_id=458770346]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 75.0
+offset_right = 1141.0
+offset_bottom = 641.0
+theme_override_constants/h_separation = 12
+columns = 3
+
+[node name="DoorControl" parent="Control/Monitor/DoorBtns" unique_id=1209352070 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+
+[node name="DoorControl2" parent="Control/Monitor/DoorBtns" unique_id=1006293359 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 2"
+
+[node name="DoorControl3" parent="Control/Monitor/DoorBtns" unique_id=1786648079 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 3"
+
+[node name="DoorControl4" parent="Control/Monitor/DoorBtns" unique_id=778734801 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 4"
+
+[node name="DoorControl5" parent="Control/Monitor/DoorBtns" unique_id=1928465703 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 5"
+
+[node name="DoorControl6" parent="Control/Monitor/DoorBtns" unique_id=467639324 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 6"
+
+[node name="DoorControl7" parent="Control/Monitor/DoorBtns" unique_id=1971388591 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 7"
+
+[node name="DoorControl8" parent="Control/Monitor/DoorBtns" unique_id=1708225098 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 8"
+
+[node name="DoorControl9" parent="Control/Monitor/DoorBtns" unique_id=1459294384 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 9"
+
+[node name="DoorControl10" parent="Control/Monitor/DoorBtns" unique_id=976827414 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 10"
+
+[node name="DoorControl11" parent="Control/Monitor/DoorBtns" unique_id=640720878 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 11"
+
+[node name="DoorControl12" parent="Control/Monitor/DoorBtns" unique_id=1137133477 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 12"
+
+[node name="DoorControl13" parent="Control/Monitor/DoorBtns" unique_id=1192120098 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 13"
+
+[node name="DoorControl14" parent="Control/Monitor/DoorBtns" unique_id=818170547 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 14"
+
+[node name="DoorControl15" parent="Control/Monitor/DoorBtns" unique_id=878388260 instance=ExtResource("4_yq06v")]
+layout_mode = 2
+door_number = "Door 15"

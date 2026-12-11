@@ -1,0 +1,112 @@
+{
+  "name": "Civilian Female 2",
+  "frame_width": 128,
+  "frame_height": 128,
+  "rows": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "row_note": "one row per direction, top to bottom: E, SE, S, SW, W, NW, N, NE",
+  "pivot": [
+    64,
+    88
+  ],
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 10,
+      "fps": 8,
+      "loop": true
+    },
+    "idle2": {
+      "file": "idle2.png",
+      "frames": 12,
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "file": "walk.png",
+      "frames": 12,
+      "fps": 9,
+      "loop": true
+    },
+    "run": {
+      "file": "run.png",
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    },
+    "crawl": {
+      "file": "crawl.png",
+      "frames": 12,
+      "fps": 8,
+      "loop": true
+    },
+    "attack_claw": {
+      "file": "attack_claw.png",
+      "frames": 10,
+      "fps": 14,
+      "loop": false
+    },
+    "attack_bite": {
+      "file": "attack_bite.png",
+      "frames": 10,
+      "fps": 12,
+      "loop": false
+    },
+    "attack_smash": {
+      "file": "attack_smash.png",
+      "frames": 10,
+      "fps": 14,
+      "loop": false
+    },
+    "attack_vomit": {
+      "file": "attack_vomit.png",
+      "frames": 12,
+      "fps": 12,
+      "loop": false
+    },
+    "hurt": {
+      "file": "hurt.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "death": {
+      "file": "death.png",
+      "frames": 14,
+      "fps": 12,
+      "loop": false
+    },
+    "death_no_blood": {
+      "file": "death_no_blood.png",
+      "frames": 14,
+      "fps": 12,
+      "loop": false
+    },
+    "rise": {
+      "file": "rise.png",
+      "frames": 14,
+      "fps": 10,
+      "loop": false
+    },
+    "scream": {
+      "file": "scream.png",
+      "frames": 10,
+      "fps": 10,
+      "loop": false
+    },
+    "eat": {
+      "file": "eat.png",
+      "frames": 12,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}
