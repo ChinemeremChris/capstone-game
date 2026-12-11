@@ -80,7 +80,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 47.0
 offset_right = -489.0
-offset_bottom = -304.0
+offset_bottom = -225.06201
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_hicm5")
@@ -268,59 +268,85 @@ columns = 3
 
 [node name="DoorControl" parent="Control/Monitor/DoorBtns" unique_id=1209352070 instance=ExtResource("4_yq06v")]
 layout_mode = 2
+facility_name = "Weapons"
 
 [node name="DoorControl2" parent="Control/Monitor/DoorBtns" unique_id=1006293359 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 2"
+facility_name = "Shields"
 
 [node name="DoorControl3" parent="Control/Monitor/DoorBtns" unique_id=1786648079 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 3"
+facility_name = "Communications"
 
 [node name="DoorControl4" parent="Control/Monitor/DoorBtns" unique_id=778734801 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 4"
+facility_name = "Electrical"
 
 [node name="DoorControl5" parent="Control/Monitor/DoorBtns" unique_id=1928465703 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 5"
+facility_name = "Upper Engine"
 
 [node name="DoorControl6" parent="Control/Monitor/DoorBtns" unique_id=467639324 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 6"
+facility_name = "Medbay"
 
 [node name="DoorControl7" parent="Control/Monitor/DoorBtns" unique_id=1971388591 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 7"
+facility_name = "Security"
 
 [node name="DoorControl8" parent="Control/Monitor/DoorBtns" unique_id=1708225098 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 8"
+facility_name = "Reactor"
 
 [node name="DoorControl9" parent="Control/Monitor/DoorBtns" unique_id=1459294384 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 9"
+facility_name = "Lower Engine"
 
 [node name="DoorControl10" parent="Control/Monitor/DoorBtns" unique_id=976827414 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 10"
+facility_name = "Storage"
 
 [node name="DoorControl11" parent="Control/Monitor/DoorBtns" unique_id=640720878 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 11"
+facility_name = "Storage"
 
 [node name="DoorControl12" parent="Control/Monitor/DoorBtns" unique_id=1137133477 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 12"
+facility_name = "Navigation"
 
 [node name="DoorControl13" parent="Control/Monitor/DoorBtns" unique_id=1192120098 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 13"
+facility_name = "O2"
 
 [node name="DoorControl14" parent="Control/Monitor/DoorBtns" unique_id=818170547 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 14"
+facility_name = "Admin"
 
 [node name="DoorControl15" parent="Control/Monitor/DoorBtns" unique_id=878388260 instance=ExtResource("4_yq06v")]
 layout_mode = 2
 door_number = "Door 15"
+facility_name = "Upper Engine"
+
+[node name="PowerLabel" type="Label" parent="Control/Monitor" unique_id=1930256161]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 479.0
+offset_right = 156.0
+offset_bottom = 507.0
+theme_override_colors/font_color = Color(0, 0.6156863, 0, 1)
+theme_override_fonts/font = ExtResource("3_radqv")
+theme_override_font_sizes/font_size = 28
+text = "POWER: 100%"

@@ -8,11 +8,18 @@ extends Node2D
 @onready var enemies: Array = $CameraViewport/Environment/Enemies.get_children()
 
 const ROUND_DURATION = 60.0
+const MAX_POWER = 100.0
+const BASE_POWER_DRAIN = 0.5
+const POWER_DRAINED_PER_CLOSED_DOOR = 0.1
 var time_remaining: float
 var game_over = false
+var current_power: float
+var power_depleted = false
+
 
 func _ready():
 	time_remaining = ROUND_DURATION
+	current_power = MAX_POWER
 	camera_feed.texture = viewport.get_texture()
 	$SecurityUI.camera_selected.connect(_on_camera_selected)
 	$SecurityUI.door_control_requested.connect(_on_door_control_requested)
@@ -31,6 +38,17 @@ func _process(delta: float) -> void:
 	if time_remaining <= 0:
 		time_remaining = 0
 		win_game()
+	
+	var closed_doors = 0
+	for door in doors:
+		if not door.is_open:
+			closed_doors += 1
+	var total_drain = BASE_POWER_DRAIN + (closed_doors * POWER_DRAINED_PER_CLOSED_DOOR)
+	current_power -= (total_drain * delta)
+	current_power = maxf(current_power, 0.0)
+	$SecurityUI/Control/Monitor/PowerLabel.text = "POWER: %.1f%%" % current_power
+	if current_power <= 0:
+		deplete_power()
 
 func _on_camera_selected(camera_number: int):
 	cameras[camera_number-1].make_current()
@@ -57,3 +75,11 @@ func get_game_time():
 	if display_hour == 0:
 		display_hour = 12
 	return "%d %s" % [display_hour, period]
+
+func deplete_power():
+	if power_depleted:
+		return
+	power_depleted = true
+	for door in doors:
+		if not door.is_open():
+			door.open_door()
