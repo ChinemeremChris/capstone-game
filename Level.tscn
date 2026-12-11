@@ -7102,7 +7102,7 @@ position = Vector2(4732, -1707)
 [node name="Camera2D" type="Camera2D" parent="Cameras/Camera1R" unique_id=1730131024]
 position = Vector2(386, 656)
 offset = Vector2(520, 0)
-zoom = Vector2(0.6, 0.25)
+zoom = Vector2(0.5, 0.25)
 
 [node name="Camera2R" type="Node2D" parent="Cameras" unique_id=972263869]
 
@@ -7112,135 +7112,135 @@ rotation = 1.5707964
 
 [node name="Camera2D" type="Camera2D" parent="Cameras/Camera2R" unique_id=6518843]
 position = Vector2(7906, -1110)
-zoom = Vector2(1.1, 0.6)
+zoom = Vector2(0.9, 0.6)
 
-[node name="Camera3R" type="Node2D" parent="Cameras" unique_id=792747915]
+[node name="Camera3R" type="Node2D" parent="Cameras" unique_id=1672879408]
 
-[node name="Camera3" parent="Cameras/Camera3R" unique_id=820146870 instance=ExtResource("6_m3clv")]
+[node name="Camera3" parent="Cameras/Camera3R" unique_id=1214492431 instance=ExtResource("6_m3clv")]
+position = Vector2(6845, 49)
+
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera3R" unique_id=819513428]
+position = Vector2(7096, -66)
+zoom = Vector2(1.85, 0.64)
+
+[node name="Camera4R" type="Node2D" parent="Cameras" unique_id=792747915]
+
+[node name="Camera4" parent="Cameras/Camera4R" unique_id=820146870 instance=ExtResource("6_m3clv")]
 position = Vector2(10437, 268)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera3R" unique_id=1536850841]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera4R" unique_id=1536850841]
 position = Vector2(10261, 225)
 zoom = Vector2(1.4, 0.9)
 
-[node name="Camera4R" type="Node2D" parent="Cameras" unique_id=1290912993]
+[node name="Camera5R" type="Node2D" parent="Cameras" unique_id=1290912993]
 
-[node name="Camera4" parent="Cameras/Camera4R" unique_id=1504050862 instance=ExtResource("6_m3clv")]
+[node name="Camera5" parent="Cameras/Camera5R" unique_id=1504050862 instance=ExtResource("6_m3clv")]
 position = Vector2(8396, 3078)
 rotation = -1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera4R" unique_id=284726116]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera5R" unique_id=284726116]
 position = Vector2(8519, 2642)
 zoom = Vector2(1, 0.5)
 
-[node name="Camera5R" type="Node2D" parent="Cameras" unique_id=1753500542]
+[node name="Camera6R" type="Node2D" parent="Cameras" unique_id=1709051058]
 
-[node name="Camera5" parent="Cameras/Camera5R" unique_id=1388444523 instance=ExtResource("6_m3clv")]
+[node name="Camera6" parent="Cameras/Camera6R" unique_id=1678542513 instance=ExtResource("6_m3clv")]
+position = Vector2(6863, 2312)
+rotation = 1.5707964
+
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera6R" unique_id=1084341144]
+position = Vector2(7011, 2719)
+zoom = Vector2(0.48, 0.6)
+
+[node name="Camera7R" type="Node2D" parent="Cameras" unique_id=1753500542]
+
+[node name="Camera7" parent="Cameras/Camera7R" unique_id=1388444523 instance=ExtResource("6_m3clv")]
 position = Vector2(6589, 3424)
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera5R" unique_id=1821426209]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera7R" unique_id=1821426209]
 position = Vector2(7046, 3555)
-zoom = Vector2(1.12, 0.8)
+zoom = Vector2(1.12, 0.6)
 
-[node name="Camera6R" type="Node2D" parent="Cameras" unique_id=639185443]
+[node name="Camera8R" type="Node2D" parent="Cameras" unique_id=639185443]
 
-[node name="Camera6" parent="Cameras/Camera6R" unique_id=635884140 instance=ExtResource("6_m3clv")]
+[node name="Camera8" parent="Cameras/Camera8R" unique_id=635884140 instance=ExtResource("6_m3clv")]
 position = Vector2(5892, 3021)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera6R" unique_id=403491061]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera8R" unique_id=403491061]
 position = Vector2(5634, 2541)
 zoom = Vector2(1.05, 0.38)
 
-[node name="Camera7R" type="Node2D" parent="Cameras" unique_id=1583673041]
+[node name="Camera9R" type="Node2D" parent="Cameras" unique_id=1583673041]
 
-[node name="Camera7" parent="Cameras/Camera7R" unique_id=1106012778 instance=ExtResource("6_m3clv")]
+[node name="Camera9" parent="Cameras/Camera9R" unique_id=1106012778 instance=ExtResource("6_m3clv")]
 position = Vector2(4401, 1915)
 rotation = 1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera7R" unique_id=1376766351]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera9R" unique_id=1376766351]
 position = Vector2(4386, 2208)
 zoom = Vector2(1.2, 0.8)
 
-[node name="Camera8R" type="Node2D" parent="Cameras" unique_id=1885945386]
+[node name="Camera10R" type="Node2D" parent="Cameras" unique_id=1885945386]
 
-[node name="Camera8" parent="Cameras/Camera8R" unique_id=54231599 instance=ExtResource("6_m3clv")]
+[node name="Camera10" parent="Cameras/Camera10R" unique_id=54231599 instance=ExtResource("6_m3clv")]
 position = Vector2(1215, 1467)
 rotation = 1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera8R" unique_id=1020216582]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera10R" unique_id=1020216582]
 position = Vector2(1827, 1827)
 zoom = Vector2(0.63, 0.7)
 
-[node name="Camera9R" type="Node2D" parent="Cameras" unique_id=974975639]
+[node name="Camera11R" type="Node2D" parent="Cameras" unique_id=1238054996]
 
-[node name="Camera9" parent="Cameras/Camera9R" unique_id=680554285 instance=ExtResource("6_m3clv")]
+[node name="Camera11" parent="Cameras/Camera11R" unique_id=295357919 instance=ExtResource("6_m3clv")]
+position = Vector2(1601, 189)
+
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera11R" unique_id=1941459550]
+position = Vector2(1680, 299)
+zoom = Vector2(0.69, 0.31)
+
+[node name="Camera12R" type="Node2D" parent="Cameras" unique_id=974975639]
+
+[node name="Camera12" parent="Cameras/Camera12R" unique_id=680554285 instance=ExtResource("6_m3clv")]
 position = Vector2(188, 341)
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera9R" unique_id=78204056]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera12R" unique_id=78204056]
 position = Vector2(509, 323)
 zoom = Vector2(1.3, 0.63)
 
-[node name="Camera10R" type="Node2D" parent="Cameras" unique_id=517816283]
+[node name="Camera13R" type="Node2D" parent="Cameras" unique_id=517816283]
 
-[node name="Camera10" parent="Cameras/Camera10R" unique_id=1626750866 instance=ExtResource("6_m3clv")]
+[node name="Camera13" parent="Cameras/Camera13R" unique_id=1626750866 instance=ExtResource("6_m3clv")]
 position = Vector2(2784, 772)
 rotation = -1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera10R" unique_id=823334766]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera13R" unique_id=823334766]
 position = Vector2(2749, 191)
 zoom = Vector2(1.65, 0.51)
 
-[node name="Camera11R" type="Node2D" parent="Cameras" unique_id=1660665270]
+[node name="Camera14R" type="Node2D" parent="Cameras" unique_id=1660665270]
 
-[node name="Camera11" parent="Cameras/Camera11R" unique_id=1407483573 instance=ExtResource("6_m3clv")]
+[node name="Camera14" parent="Cameras/Camera14R" unique_id=1407483573 instance=ExtResource("6_m3clv")]
 position = Vector2(1212, -829)
 rotation = -1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera11R" unique_id=1317214821]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera14R" unique_id=1317214821]
 position = Vector2(1827, -1186)
 zoom = Vector2(0.63, 0.66)
 
-[node name="Camera12R" type="Node2D" parent="Cameras" unique_id=541193617]
+[node name="Camera15R" type="Node2D" parent="Cameras" unique_id=541193617]
 
-[node name="Camera12" parent="Cameras/Camera12R" unique_id=2033297124 instance=ExtResource("6_m3clv")]
+[node name="Camera15" parent="Cameras/Camera15R" unique_id=2033297124 instance=ExtResource("6_m3clv")]
 position = Vector2(3653, -124)
 rotation = -1.5707964
 
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera12R" unique_id=2057047276]
+[node name="Camera2D" type="Camera2D" parent="Cameras/Camera15R" unique_id=2057047276]
 position = Vector2(3694, -525)
 zoom = Vector2(1.25, 0.71)
-
-[node name="Camera13R" type="Node2D" parent="Cameras" unique_id=1672879408]
-
-[node name="Camera13" parent="Cameras/Camera13R" unique_id=1214492431 instance=ExtResource("6_m3clv")]
-position = Vector2(6845, 49)
-
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera13R" unique_id=819513428]
-position = Vector2(7096, -66)
-zoom = Vector2(1.85, 0.64)
-
-[node name="Camera14R" type="Node2D" parent="Cameras" unique_id=1709051058]
-
-[node name="Camera14" parent="Cameras/Camera14R" unique_id=1678542513 instance=ExtResource("6_m3clv")]
-position = Vector2(6863, 2312)
-rotation = 1.5707964
-
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera14R" unique_id=1084341144]
-position = Vector2(7011, 2685)
-zoom = Vector2(0.58, 0.635)
-
-[node name="Camera15R" type="Node2D" parent="Cameras" unique_id=1238054996]
-
-[node name="Camera" parent="Cameras/Camera15R" unique_id=295357919 instance=ExtResource("6_m3clv")]
-position = Vector2(1601, 189)
-
-[node name="Camera2D" type="Camera2D" parent="Cameras/Camera15R" unique_id=1941459550]
-position = Vector2(1680, 299)
-zoom = Vector2(0.73, 0.31)
 
 [node name="PassageMarkers" type="Node2D" parent="." unique_id=340817629]
 

@@ -48,3 +48,6 @@ func _update_door_status(door_number: int, is_open: bool):
 		_set_dot_color(doorBtnContainers[door_number-1].get_node("VBoxContainer/HBoxContainer/StatusDot"), Color("#da001699"))
 		doorBtnContainers[door_number-1].get_node("VBoxContainer/Button").text = "OPEN"
 		_set_button_color(doorBtnContainers[door_number-1].get_node("VBoxContainer/Button"), Color("#17c71699"))
+
+func update_enemy_last_seen(room):
+	$Control/Monitor/LastSeenLabel.text = "Last Seen-- " + room

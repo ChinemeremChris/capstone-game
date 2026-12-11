@@ -52,6 +52,24 @@ func _process(delta: float) -> void:
 
 func _on_camera_selected(camera_number: int):
 	cameras[camera_number-1].make_current()
+	var cameraDoor = {
+		1: [],
+		2: [1],
+		3: [13],
+		4: [12],
+		5: [2],
+		6: [3, 11],
+		7: [3],
+		8: [11],
+		9: [4],
+		10: [9],
+		11: [7, 8],
+		12: [8],
+		13: [7],
+		14: [5, 15],
+		15: [6]
+	}
+	$SecurityUI/Control/Monitor/AssociatedDoorsLabel.text = "ASSOCIATED DOORS " + ", ".join(cameraDoor[camera_number]) 
 
 func _on_door_control_requested(door_number: int):
 	doors[door_number-1].toggle_door()
@@ -60,7 +78,12 @@ func _on_enemy_escaped():
 	if game_over:
 		return
 	game_over = true
-	print("An enemy escaped. Game Over!")
+	var time_survived = int(((ROUND_DURATION - time_remaining)/ROUND_DURATION) * 12.0)
+	var game_over = preload("res://GameOver.tscn").instantiate()
+	game_over.time_survived = time_survived
+	get_tree().root.add_child(game_over)
+	get_tree().current_scene.queue_free()
+	get_tree().current_scene = game_over
 	
 func win_game():
 	game_over = true

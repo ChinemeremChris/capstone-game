@@ -5,6 +5,7 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const ARRIVAL_DISTANCE = 5.0
 @onready var level = get_parent().get_parent()
+@onready var securityUI = get_parent().get_parent().get_parent().get_parent().find_child("SecurityUI")
 var current_room = "Cafeteria"
 var target_room = "Communications"
 var path: Array = []
@@ -40,6 +41,7 @@ func _physics_process(delta: float) -> void:
 		current_room = connection["room"]
 		current_waypoint_index = 0
 		current_path_index += 1
+		securityUI.update_enemy_last_seen(current_room)
 		return
 	
 	var target_position = waypoints[current_waypoint_index]

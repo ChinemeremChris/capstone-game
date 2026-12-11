@@ -340,6 +340,17 @@ layout_mode = 2
 door_number = "Door 15"
 facility_name = "Upper Engine"
 
+[node name="LastSeenLabel" type="Label" parent="Control/Monitor" unique_id=1075040538]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 430.0
+offset_right = 117.0
+offset_bottom = 463.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_0bdi6")
+theme_override_font_sizes/font_size = 30
+text = "Last Seen: "
+
 [node name="PowerLabel" type="Label" parent="Control/Monitor" unique_id=1930256161]
 layout_mode = 0
 offset_left = 33.0
@@ -348,5 +359,15 @@ offset_right = 156.0
 offset_bottom = 507.0
 theme_override_colors/font_color = Color(0, 0.6156863, 0, 1)
 theme_override_fonts/font = ExtResource("3_radqv")
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 20
 text = "POWER: 100%"
+
+[node name="AssociatedDoorsLabel" type="Label" parent="Control/Monitor" unique_id=1847142850]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 506.0
+offset_right = 199.0
+offset_bottom = 529.0
+theme_override_colors/font_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+theme_override_fonts/font = ExtResource("3_radqv")
+text = "ASSOCIATED DOORS: "

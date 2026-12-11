@@ -92,7 +92,7 @@ func _ready() -> void:
 			{"room": "Cafeteria", "doors": [6], "waypoints": passage_waypoints["MedbayToCafeteria"]}
 		]
 	}
-	print("CONNECTIONS INITIALIZED: ", connections.keys())
+	
 	#print(connections.keys())
 	#print(find_path("Cafeteria", "Shields"))
 
