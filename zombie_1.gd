@@ -1,16 +1,17 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
+const SPEED = 100.0
 const JUMP_VELOCITY = -400.0
 const ARRIVAL_DISTANCE = 5.0
 @onready var level = get_parent().get_parent()
 @onready var securityUI = get_parent().get_parent().get_parent().get_parent().find_child("SecurityUI")
-var current_room = "Cafeteria"
-var target_room = "Communications"
+var current_room: String
+var target_room: String
 var path: Array = []
 var current_path_index = 0
 var current_waypoint_index = 0
+var last_direction := "down"
 signal enemy_escaped
 
 func _ready() -> void:
@@ -20,7 +21,10 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	#if not is_on_floor():
 		#velocity += get_gravity() * delta
-#
+	print("Position: ", global_position)
+	print("Velocity: ", velocity)
+	print("Target: ", target_room)
+	print("Colliding: ", is_on_wall(), " ", is_on_ceiling(), " ", is_on_floor())
 	## Handle jump.
 	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		#velocity.y = JUMP_VELOCITY
@@ -56,6 +60,15 @@ func _physics_process(delta: float) -> void:
 	set_collision_direction(direction)
 
 	move_and_slide()
+	if get_slide_collision_count() > 0:
+		var collision = get_slide_collision(0)
+		print("Collider: ", collision.get_collider())
+		print("Collision normal: ", collision.get_normal())
+		print("Collision position: ", collision.get_position())
+	
+func setup(start_room: String, exit: String):
+	current_room = start_room
+	target_room = exit
 	
 func initialize_enemy():
 	for door in level.doors:
@@ -64,46 +77,30 @@ func initialize_enemy():
 	
 func set_collision_direction(direction: Vector2):
 	#enable/disable collision based on direction
-	if direction.x > 0 and direction.y > 0:
-		$AnimatedSprite2D.play("walk_down_right")
-		$RightCollision.disabled = false
-		$LeftCollision.disabled = true
-		$TopDownCollision.disabled = true
-	elif direction.x > 0 and direction.y < 0:
-		$AnimatedSprite2D.play("walk_up_right")
-		$RightCollision.disabled = false
-		$LeftCollision.disabled = true
-		$TopDownCollision.disabled = true
-	elif direction.x < 0 and direction.y > 0:
-		$AnimatedSprite2D.play("walk_down_left")
-		$RightCollision.disabled = true
-		$LeftCollision.disabled = false
-		$TopDownCollision.disabled = true
-	elif direction.x < 0 and direction.y < 0:
-		$AnimatedSprite2D.play("walk_up_left")
-		$RightCollision.disabled = true
-		$LeftCollision.disabled = false
-		$TopDownCollision.disabled = true
-	elif direction.x < 0:
-		$AnimatedSprite2D.play("walk_left")
-		$RightCollision.disabled = true
-		$LeftCollision.disabled = false
-		$TopDownCollision.disabled = true
-	elif direction.x > 0:
-		$AnimatedSprite2D.play("walk_right")
-		$RightCollision.disabled = false
-		$LeftCollision.disabled = true
-		$TopDownCollision.disabled = true
-	elif direction.y < 0:
-		$AnimatedSprite2D.play("walk_up")
-		$RightCollision.disabled = true
-		$LeftCollision.disabled = true
-		$TopDownCollision.disabled = false
-	elif direction.y > 0:
-		$AnimatedSprite2D.play("walk_down")
-		$RightCollision.disabled = true
-		$LeftCollision.disabled = true
-		$TopDownCollision.disabled = false
+	if abs(direction.x) > abs(direction.y):
+		if direction.x > 0:
+			$AnimatedSprite2D.play("walk_right")
+			$RightCollision.set_deferred("disabled", false)
+			$LeftCollision.set_deferred("disabled", true)
+			$TopDownCollision.set_deferred("disabled", true)
+		else:
+			$AnimatedSprite2D.play("walk_left")
+			$RightCollision.set_deferred("disabled", true)
+			$LeftCollision.set_deferred("disabled", false)
+			$TopDownCollision.set_deferred("disabled", true)
+	else:
+		if direction.y > 0:
+			$AnimatedSprite2D.play("walk_down")
+			$RightCollision.set_deferred("disabled", true)
+			$LeftCollision.set_deferred("disabled", true)
+			$TopDownCollision.set_deferred("disabled", false)
+			
+		else:
+			$AnimatedSprite2D.play("walk_up")
+			$RightCollision.set_deferred("disabled", true)
+			$LeftCollision.set_deferred("disabled", true)
+			$TopDownCollision.set_deferred("disabled", false)
+			
 	
 func calculate_path():
 	path = level.find_path(current_room, target_room)

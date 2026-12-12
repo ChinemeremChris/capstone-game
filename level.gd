@@ -93,8 +93,6 @@ func _ready() -> void:
 		]
 	}
 	
-	#print(connections.keys())
-	#print(find_path("Cafeteria", "Shields"))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -110,8 +108,7 @@ func find_path(start: String, target: String) -> Array:
 		var current_node = current_queue.pop_front()
 		if current_node == target:
 			break
-		#print(connections.keys())
-		#print(current_node)
+
 		for neighbor in connections[current_node]:
 			var neighbor_room = neighbor["room"]
 			if not visited.has(neighbor_room):

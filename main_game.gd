@@ -5,12 +5,11 @@ extends Node2D
 	func (child): return child.get_node("Camera2D")
 )
 @onready var doors: Array = $CameraViewport/Environment/Doors.get_children()
-@onready var enemies: Array = $CameraViewport/Environment/Enemies.get_children()
-
-const ROUND_DURATION = 60.0
+@onready var enemy_scene = preload("res://Zombie1.tscn")
+const ROUND_DURATION = 300.0
 const MAX_POWER = 100.0
-const BASE_POWER_DRAIN = 0.5
-const POWER_DRAINED_PER_CLOSED_DOOR = 0.1
+const BASE_POWER_DRAIN = 0.08
+const POWER_DRAINED_PER_CLOSED_DOOR = 0.9
 var time_remaining: float
 var game_over = false
 var current_power: float
@@ -18,6 +17,8 @@ var power_depleted = false
 
 
 func _ready():
+	spawn_enemy("Cafeteria", "Communications", Vector2($CameraViewport/Environment/SpawnPoints/Point1.global_position))
+	#spawn_enemy("Upper Engine", "Electrical", Vector2($CameraViewport/Environment/SpawnPoints/Point2.global_position))
 	time_remaining = ROUND_DURATION
 	current_power = MAX_POWER
 	camera_feed.texture = viewport.get_texture()
@@ -27,8 +28,6 @@ func _ready():
 		doors[i].door_state_changed.connect(
 			func(is_open): $SecurityUI._update_door_status(i+1, is_open)
 		)
-	for i in range(enemies.size()):
-		enemies[i].enemy_escaped.connect(_on_enemy_escaped)
 
 func _process(delta: float) -> void:
 	if game_over:
@@ -69,8 +68,33 @@ func _on_camera_selected(camera_number: int):
 		14: [5, 15],
 		15: [6]
 	}
+	var cameraLocation = {
+		1: "Cafeteria",
+		2: "Weapons",
+		3: "O2",
+		4: "Navigation",
+		5: "Shields",
+		6: "Bottom Exit Passage",
+		7: "Communications",
+		8: "Storage",
+		9: "Electrical",
+		10: "Lower Engine",
+		11: "Left Passage",
+		12: "Reactor",
+		13: "Security",
+		14: "Upper Engine",
+		15: "Medbay"
+	}
 	$SecurityUI/Control/Monitor/AssociatedDoorsLabel.text = "ASSOCIATED DOORS " + ", ".join(cameraDoor[camera_number]) 
-
+	$SecurityUI/Control/Header/CamLabel.text = cameraLocation[camera_number]
+	
+func spawn_enemy(start: String, end:String, location:Vector2):
+	var enemy = enemy_scene.instantiate()
+	enemy.setup(start, end)
+	enemy.enemy_escaped.connect(_on_enemy_escaped)
+	$CameraViewport/Environment/Enemies.add_child(enemy)
+	enemy.global_position = location
+	
 func _on_door_control_requested(door_number: int):
 	doors[door_number-1].toggle_door()
 	
@@ -87,7 +111,7 @@ func _on_enemy_escaped():
 	
 func win_game():
 	game_over = true
-	print("You Win!")
+	get_tree().change_scene_to_file("res://victory.tscn")
 	
 func get_game_time():
 	var elapsed_ratio = 1.0 - (time_remaining/ROUND_DURATION)
@@ -104,5 +128,5 @@ func deplete_power():
 		return
 	power_depleted = true
 	for door in doors:
-		if not door.is_open():
+		if not door.is_open:
 			door.open_door()

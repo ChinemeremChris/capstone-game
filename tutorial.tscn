@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://874208xv4e26" path="res://Assets/fonts/Westral.otf" id="1_yb1ct"]
 [ext_resource type="FontFile" uid="uid://bbt6au2lj37bj" path="res://Assets/fonts/Future TimeSplitters.otf" id="2_ehuit"]
 [ext_resource type="FontFile" uid="uid://05urw78xhqho" path="res://Assets/fonts/Pixelated Elegance.ttf" id="4_rwowx"]
+[ext_resource type="AudioStream" uid="uid://dc1gvbt3qoopc" path="res://Assets/audio/Creeping Dread (Ambient, Faded).ogg" id="5_rwowx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06db0"]
 content_margin_left = 20.0
@@ -28,7 +29,7 @@ script = ExtResource("1_5mrt3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1967476337]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 30
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=1403772009]
 layout_mode = 2
@@ -58,6 +59,13 @@ theme_override_fonts/font = ExtResource("2_ehuit")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
 text = "Your objective is completing your 12 hour shift without allowing any enemy to escape"
+
+[node name="Label6" type="Label" parent="VBoxContainer" unique_id=1021438479]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ehuit")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_06db0")
+text = "The escape room is in the communications room which has an x mark"
 
 [node name="Label3" type="Label" parent="VBoxContainer" unique_id=637587010]
 layout_mode = 2
@@ -91,6 +99,11 @@ theme_override_fonts/font = ExtResource("4_rwowx")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_hu44a")
 text = "START SHIFT"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1001054846]
+stream = ExtResource("5_rwowx")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CallOut" to="." method="_on_call_out_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/StartShift" to="." method="_on_start_shift_pressed"]

@@ -16,10 +16,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_camera_button_pressed(camera_number: int):
-	if camera_number < 10:
-		camLabel.text = "CAM 0" + str(camera_number)
-	else:
-		camLabel.text = "CAM " + str(camera_number)
 	camera_selected.emit(camera_number)
 	
 func _on_door_button_pressed(door_number: int):
@@ -34,8 +30,6 @@ func _set_button_color(button: Button, color: Color):
 	var style = StyleBoxFlat.new()
 	style.bg_color = color
 	button.add_theme_stylebox_override("normal", style)
-	#button.add_theme_stylebox_override("hover", style)
-	#button.add_theme_stylebox_override("pressed", style)
 	
 func _update_door_status(door_number: int, is_open: bool):
 	if is_open:

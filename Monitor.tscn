@@ -66,7 +66,7 @@ layout_mode = 2
 size_flags_horizontal = 10
 theme_override_fonts/font = ExtResource("2_0bdi6")
 theme_override_font_sizes/font_size = 30
-text = "CAM 01"
+text = "Cafeteria"
 
 [node name="Monitor" type="Panel" parent="Control" unique_id=942467448]
 layout_mode = 0

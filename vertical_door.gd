@@ -1,7 +1,7 @@
 extends Node2D
 @onready var doorAnimatedSprite = $AnimatedSprite2D
 @onready var doorCollision = $StaticBody2D/CollisionShape2D
-@onready var is_open = true
+var is_open = true
 @onready var main_game = get_parent().get_parent().get_parent().get_parent()
 signal door_state_changed(is_open: bool)
 # Called when the node enters the scene tree for the first time.

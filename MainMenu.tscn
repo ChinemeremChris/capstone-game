@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://binwf4bcmgdiu" path="res://main_menu.gd" id="1_eiy7p"]
 [ext_resource type="FontFile" uid="uid://874208xv4e26" path="res://Assets/fonts/Westral.otf" id="1_i26rj"]
+[ext_resource type="AudioStream" uid="uid://becko315qyhdt" path="res://Assets/audio/universfield-horror-game-atmosphere-166948.mp3" id="3_h7a2f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06db0"]
 bg_color = Color(0, 0, 0, 1)
@@ -74,6 +75,11 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jsd6i")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h7a2f")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qpl7a")
 text = "QUIT"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=514913851]
+stream = ExtResource("3_h7a2f")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
